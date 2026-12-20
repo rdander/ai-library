@@ -263,7 +263,7 @@ function onState(e){
 function load(id,autoplay){
   $('#pempty').hidden=true;
   if(!ready)return;
-  if(!player){player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:id,
+  if(!player){player=new YT.Player('player',{videoId:id,
     playerVars:{rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,autoplay:autoplay?1:0},events:{onStateChange:onState}});return}
   autoplay?player.loadVideoById(id):player.cueVideoById(id);
 }
