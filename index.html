@@ -124,6 +124,7 @@ th{color:var(--mute);font-weight:500}
 .kinds button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .nrow{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 #noteCtx{margin-inline-end:auto}
+#micBtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -185,8 +186,8 @@ th{color:var(--mute);font-weight:500}
       <button data-kind="Question" aria-pressed="false">Question</button>
       <button data-kind="Other" aria-pressed="false">Other</button>
     </div>
-    <textarea id="noteText" placeholder="Type or dictate anything: a thought on this video, a way the app could be better, a question to ask Claude later…"></textarea>
-    <div class="nrow"><span id="noteCtx" class="small"></span><button class="hb" id="noteCancel">Cancel</button><button class="hb pri" id="noteSave">Save note</button></div>
+    <textarea id="noteText" placeholder="Just start talking, or type. Enter saves and the video picks up again. Shift+Enter for a new line."></textarea>
+    <div class="nrow"><button class="hb" id="micBtn" hidden>🎙 Listening…</button><span id="noteCtx" class="small"></span><button class="hb" id="noteCancel">Cancel</button><button class="hb pri" id="noteSave">Save note</button></div>
   </div>
 </div>
 <script src="config.js?v=2"></script>
@@ -355,25 +356,48 @@ function renderStats(){
 }
 
 /* ---------- notes ---------- */
-let noteKind='About this video',notes=ls.get('avl.notes',[]);
+let noteKind='About this video',notes=ls.get('avl.notes',[]),wasPlaying=false,rec=null,recBase='',listening=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setMic(on){listening=on;const b=$('#micBtn');b.hidden=!SR;b.classList.toggle('on',on);b.textContent=on?'🎙 Listening… (tap to stop)':'🎙 Talk'}
+function startMic(){
+  if(!SR)return;
+  try{rec&&rec.abort()}catch(e){}
+  rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=navigator.language||'en-CA';
+  recBase=$('#noteText').value;if(recBase&&!/\s$/.test(recBase))recBase+=' ';
+  let finalTxt='';
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalTxt+=t;else interim+=t}$('#noteText').value=recBase+finalTxt+interim};
+  rec.onend=()=>setMic(false);rec.onerror=()=>setMic(false);
+  try{rec.start();setMic(true)}catch(e){setMic(false)}
+}
+function stopMic(){try{rec&&rec.stop()}catch(e){}setMic(false)}
 function openNote(){
-  const v=videos.find(x=>x.id===sel);let t=0;try{t=player&&player.getCurrentTime?player.getCurrentTime():0}catch(e){}
+  if(!$('#noteBox').hidden)return;
+  const v=videos.find(x=>x.id===sel);let t=0;
+  try{t=player&&player.getCurrentTime?player.getCurrentTime():0;wasPlaying=!!(player&&player.getPlayerState&&player.getPlayerState()===1);if(wasPlaying)player.pauseVideo()}catch(e){wasPlaying=false}
   $('#noteBox').dataset.secs=Math.floor(t||0);
   $('#noteCtx').textContent=v?`Linked to: ${v.title}${t?' at '+mmss(t):''}`:'Not linked to a video';
   $('#noteBox').hidden=false;$('#noteText').focus();
+  if(SR)startMic();else setMic(false);
 }
+function closeNote(){stopMic();$('#noteBox').hidden=true;if(wasPlaying){try{player.playVideo()}catch(e){}}wasPlaying=false}
 function saveNote(){
-  const text=$('#noteText').value.trim();if(!text)return;
+  stopMic();
+  const text=$('#noteText').value.trim();if(!text){closeNote();return}
   const v=videos.find(x=>x.id===sel),secs=+($('#noteBox').dataset.secs||0);
-  const rec={type:'note',at:new Date().toISOString(),kind:noteKind,text,videoId:v?.id||'',title:v?.title||'',secs,at_label:secs?mmss(secs):''};
-  notes.push(rec);ls.set('avl.notes',notes);
+  const r={type:'note',at:new Date().toISOString(),kind:noteKind,text,videoId:v?.id||'',title:v?.title||'',secs,at_label:secs?mmss(secs):''};
+  notes.push(r);ls.set('avl.notes',notes);
   send({type:'note',kind:noteKind,text,videoId:v?.id||'',title:v?.title||'',secs,at:secs?mmss(secs):''});
-  $('#noteText').value='';$('#noteBox').hidden=true;
-  const f=$('#noteFab');f.textContent='Saved ✓';setTimeout(()=>f.textContent='✎ Note',1800);
+  $('#noteText').value='';closeNote();
+  const f=$('#noteFab');f.textContent='Saved ✓';setTimeout(()=>f.textContent='✎ Note (N)',1800);
 }
-$('#noteFab').onclick=openNote;$('#noteCancel').onclick=()=>$('#noteBox').hidden=true;$('#noteSave').onclick=saveNote;
-$('#noteText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))saveNote()});
-document.querySelectorAll('.kinds button').forEach(b=>b.onclick=()=>{noteKind=b.dataset.kind;document.querySelectorAll('.kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#noteFab').textContent='✎ Note (N)';
+$('#noteFab').onclick=openNote;$('#noteCancel').onclick=closeNote;$('#noteSave').onclick=saveNote;
+$('#micBtn').onclick=()=>{listening?stopMic():startMic();$('#noteText').focus()};
+$('#noteText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();saveNote()}else if(e.key==='Escape'){e.preventDefault();closeNote()}});
+document.querySelectorAll('.kinds button').forEach(b=>b.onclick=()=>{noteKind=b.dataset.kind;document.querySelectorAll('.kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#noteText').focus()});
+addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&$('#noteBox').hidden){e.preventDefault();openNote()}});
+/* keep keyboard focus on the page, not inside the video, so shortcuts and dictation never reach the player */
+setInterval(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&$('#noteBox').hidden)a.blur()},800);
 
 /* ---------- overlays + events ---------- */
 function open(id){document.querySelectorAll('.ov').forEach(o=>o.hidden=o.id!==id);if(id==='stats')renderStats();if(id==='lib')renderList()}
@@ -395,7 +419,7 @@ document.addEventListener('click',e=>{
   if(r){rate(card,r.dataset.rate);card.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',b===r));if(card.closest('#study')){pos++;drawStudy()}}
 });
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeAll();$('#noteBox').hidden=true;return}
+  if(e.key==='Escape'){closeAll();if(!$('#noteBox').hidden)closeNote();return}
   if($('#study').hidden||e.target.matches('input,select,textarea'))return;
   const c=$('#studyBody .card');if(!c)return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();c.classList.add('open')}
