@@ -241,7 +241,7 @@ function renderVideo(){
   const v=videos.find(x=>x.id===sel);
   if(!v){$('#vmeta').innerHTML='';$('#notes').innerHTML='<p class="empty">Open the Library to pick a video.</p>';return}
   const idx=videos.indexOf(v),on=!!seen[v.id];
-  $('#vmeta').innerHTML=`<h2>${esc(v.title)}</h2><div class="meta">${esc(v.creator)} · ${esc(v.duration)}${posMap[v.id]?' · picks up at '+mmss(posMap[v.id].t):''}</div>
+  $('#vmeta').innerHTML=`<h2>${esc(v.title)}</h2><div class="meta">${esc(v.creator)} · ${esc(v.duration)}${v.published?' · '+esc(new Date(v.published+'T12:00').toLocaleDateString([], {month:'short',year:'numeric'})):''}${posMap[v.id]?' · picks up at '+mmss(posMap[v.id].t):''}</div>
     <div class="tags">${(v.topics||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     <div class="row"><button class="mark${on?' on':''}" id="mark">${on?'Watched ✓':'Mark as watched'}</button>
     <button class="navb" id="prev" ${idx<=0?'disabled':''}>← Previous</button><button class="navb" id="next" ${idx>=videos.length-1?'disabled':''}>Next →</button></div>`;
@@ -251,10 +251,13 @@ function renderNotes(){
   const v=videos.find(x=>x.id===sel);if(!v)return;
   const tabs=[['summary','Summary'],['test','Test yourself'],['think','Think about it']];
   let body='';
-  if(tab==='summary')body=`${(v.points||[]).length?`<section class="s"><h3>Key ideas</h3><ul>${v.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`:''}
+  const soon='<p class="empty">The summary and study questions for this video are coming in an upcoming batch. You can still watch it and add notes with ✎ Note.</p>';
+  if(v.pending&&tab!=='think')body=soon;
+  else if(tab==='summary')body=`${(v.points||[]).length?`<section class="s"><h3>Key ideas</h3><ul>${v.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`:''}
     <section class="s"><h3>Overview</h3>${(v.overview||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</section>
     ${(v.terms||[]).length?`<section class="s"><h3>Terms</h3><div class="terms">${v.terms.map(t=>`<button data-term="${esc(t)}" title="Find videos with this term">${esc(t)}</button>`).join('')}</div></section>`:''}`;
   else if(tab==='test')body=`<section class="s"><div class="cards">${(v.quiz||[]).map((c,i)=>cardHTML(v,i,c)).join('')||'<p class="empty">No questions yet.</p>'}</div></section>`;
+  else if(!(v.questions||[]).length)body=soon;
   else body=`<section class="s"><ol>${(v.questions||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></section>`;
   $('#notes').innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}${k==='test'?` (${(v.quiz||[]).length})`:''}</button>`).join('')}</div>${body}`;
 }
