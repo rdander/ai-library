@@ -238,8 +238,8 @@ function renderNotes(){
 }
 
 /* ---------- player + tracking ---------- */
-let player=null,ready=false,sess=null,tick=null;
-window.onYouTubeIframeAPIReady=()=>{ready=true;if(sel)load(sel,false)};
+let player=null,pReady=false,pending=null,ready=false,sess=null,tick=null;
+window.onYouTubeIframeAPIReady=()=>{ready=true;if(sel&&videos.length)load(sel,false)};
 function savePos(id,t,dur){
   if(!id)return;
   if(dur&&t>dur-20)delete posMap[id];else if(t>10)posMap[id]={t:Math.floor(t),dur:Math.floor(dur||0)};
@@ -272,7 +272,8 @@ function load(id,autoplay){
   $('#pempty').hidden=true;
   if(!ready)return;
   if(!player){player=new YT.Player('player',{videoId:id,
-    playerVars:{rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,autoplay:autoplay?1:0,start:posMap[id]?.t||0},events:{onStateChange:onState}});return}
+    playerVars:{rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,autoplay:autoplay?1:0,start:posMap[id]?.t||0},events:{onStateChange:onState,onReady:()=>{pReady=true;if(pending){const p=pending;pending=null;load(p.id,p.auto)}}}});return}
+  if(!pReady){pending={id,auto:autoplay};return}
   const startSeconds=posMap[id]?.t||0;
   autoplay?player.loadVideoById({videoId:id,startSeconds}):player.cueVideoById({videoId:id,startSeconds});
 }
@@ -362,7 +363,7 @@ fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   if(!videos.some(v=>v.id===sel))sel=null;
   renderList();renderVideo();
   if(sel)load(sel,false);else open('lib');
-}).catch(()=>{$('#count').textContent='Couldn\'t load the video list.'});
+}).catch(e=>{console.error(e);$('#count').textContent='Couldn\'t load the video list.'});
 }
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
