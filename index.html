@@ -281,6 +281,7 @@ function flush(beacon){
 function onState(e){
   const S=YT.PlayerState;
   if(e.data===S.PLAYING){
+    try{if(player.isMuted()){player.unMute();if(player.getVolume()<10)player.setVolume(80)}}catch(err){}
     if(!sess||sess.v.id!==sel)sess=newSess(videos.find(x=>x.id===sel));
     sess.dur=player.getDuration()||sess.dur;
     clearInterval(tick);tick=setInterval(()=>{if(!sess)return;sess.secs+=1;const t=player.getCurrentTime()||0;sess.maxPos=Math.max(sess.maxPos,t);if(sess.secs%3===0)savePos(sess.v.id,t,sess.dur)},1000);
