@@ -5,11 +5,12 @@
  * It only ADDS rows. It cannot read, change or delete anything.
  */
 var ID = /^[A-Za-z0-9_-]{11}$/;
+var KEY = 'PASTE-YOUR-PRIVATE-KEY-HERE'; // only devices opened with this key can log
 
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
-    if (!d || !ID.test(String(d.videoId || ''))) return reply('ignored');
+    if (!d || d.key !== KEY || !ID.test(String(d.videoId || ''))) return reply('ignored');
     var t = function (v, n) { return String(v == null ? '' : v).slice(0, n || 200); };
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (d.type === 'watch') {

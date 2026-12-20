@@ -173,6 +173,7 @@ th{color:var(--mute);font-weight:500}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOG_URL=(window.CONFIG&&window.CONFIG.LOG_URL)||'';
+let KEY='';try{const m=location.hash.match(/^#key=([A-Za-z0-9_-]{10,})$/);if(m){localStorage.setItem('avl.key',m[1]);history.replaceState(null,'',location.pathname)}KEY=localStorage.getItem('avl.key')||''}catch(e){}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let videos=[],seen=ls.get('avl.seen',{}),cards=ls.get('avl.cards',{}),log=ls.get('avl.log',[]);
 let sel=ls.get('avl.sel',null),group=ls.get('avl.group','topic'),show='all',q='',tab='summary';
@@ -180,8 +181,8 @@ $('#group').value=group;
 const device=/iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document?'iPad':/iPhone|Android/.test(navigator.userAgent)?'Phone':'Computer';
 
 function send(payload,beacon){
-  if(!LOG_URL)return;
-  const body=JSON.stringify({...payload,device});
+  if(!LOG_URL||!KEY)return;
+  const body=JSON.stringify({...payload,device,key:KEY});
   try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(LOG_URL,new Blob([body],{type:'text/plain'}));return}
     fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body,keepalive:true}).catch(()=>{})}catch(e){}
 }
@@ -313,7 +314,7 @@ function renderStats(){
     <div><b>${vals.filter(c=>c.s==='got').length}/${nQ}</b><span>questions known · ${vals.filter(c=>c.s==='again').length} to review</span></div></div>
     <section class="s"><h3>Time by topic</h3><div class="bars">${top.length?top.map(([t,s])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${Math.max(3,s/max*100)}%"></i><em>${fmt(s)}</em></div>`).join(''):'<p class="empty">Nothing watched yet on this device.</p>'}</div></section>
     <section class="s" style="max-width:none"><h3>Recent viewing</h3>${w.length?`<table><thead><tr><th>When</th><th>Video</th><th>Time</th><th>Done</th></tr></thead><tbody>${w.slice(-15).reverse().map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(r.title)}</td><td>${fmt(r.seconds)}</td><td>${r.percent}%</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nothing yet.</p>'}</section>
-    <p class="small">${LOG_URL?'Also saved to your Google Sheet, which combines all your devices.':'Shown for this device only. Once the Google Sheet is connected, every device logs to one place.'}</p>`;
+    <p class="small">${LOG_URL&&KEY?'This device is linked: viewing and study are also saved to your Google Sheet.':'Shown for this device only. This device is not linked to the Google Sheet.'}</p>`;
 }
 
 /* ---------- overlays + events ---------- */
