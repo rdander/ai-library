@@ -1,0 +1,1378 @@
+[
+ {
+  "id": "KHEtJUlpqcg",
+  "title": "LLMs are next-word predictors",
+  "creator": "3Blue1Brown",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "An LLM is a mathematical function that gives a probability to every possible next word. A chatbot is a script framing \"user\" and \"AI assistant\", with the model repeatedly predicting the assistant's next word. It sometimes picks less likely words at random, which makes answers sound natural and means the same question gets different answers."
+  ],
+  "points": [
+   "Same prompt, different answer is by design, not a bug."
+  ],
+  "terms": [
+   "large language model",
+   "probability",
+   "next-word prediction"
+  ],
+  "questions": [
+   "If you want a consistent answer, what should you do differently?"
+  ],
+  "order": 0,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is an LLM, at its core?",
+    "a": "A mathematical function that gives a probability to every possible next word."
+   },
+   {
+    "q": "How does a chatbot use that next-word predictor?",
+    "a": "It frames a script between \"user\" and \"AI assistant\" and has the model repeatedly predict the assistant's next word."
+   },
+   {
+    "q": "Why can the same question get different answers?",
+    "a": "The model sometimes picks less likely words at random on purpose, which makes text sound natural."
+   }
+  ]
+ },
+ {
+  "id": "qSn8dVI9V5I",
+  "title": "The scale of training LLMs",
+  "creator": "3Blue1Brown",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "Picture doing a billion additions and multiplications every second. Training the largest models would still take you well over 100 million years."
+  ],
+  "points": [
+   "Training is fantastically expensive. Using a trained model is cheap."
+  ],
+  "terms": [
+   "training",
+   "compute"
+  ],
+  "questions": [
+   "Why does that explain why only a handful of companies build frontier models?"
+  ],
+  "order": 1,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "How long would training the largest models take at a billion sums per second?",
+    "a": "Well over 100 million years."
+   },
+   {
+    "q": "Which is expensive: training a model or using one?",
+    "a": "Training is enormously expensive; using a trained model is cheap."
+   }
+  ]
+ },
+ {
+  "id": "j5h9dBtWZXM",
+  "title": "How AI connects text and images",
+  "creator": "3Blue1Brown",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "OpenAI's CLIP model turns images and captions into lists of 512 numbers, trained so a picture and its caption land close together. That makes it possible to do maths on ideas: \"me with a hat\" minus \"me without a hat\" lands nearest the word hat. That shared \"meaning space\" is what lets image and video generators follow your text. (Clip from a Welch Labs video.)"
+  ],
+  "points": [
+   "AI represents meaning as positions in space. Similar ideas sit close together."
+  ],
+  "terms": [
+   "CLIP",
+   "embedding",
+   "meaning space"
+  ],
+  "questions": [
+   "What would \"your town minus summer\" land near?"
+  ],
+  "order": 2,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What does CLIP do with images and captions?",
+    "a": "Turns both into lists of 512 numbers, trained so a picture and its caption land close together."
+   },
+   {
+    "q": "What is an embedding, in plain words?",
+    "a": "A list of numbers that places a piece of meaning as a position in space; similar ideas sit close together."
+   },
+   {
+    "q": "What does \"me with a hat\" minus \"me without a hat\" land near?",
+    "a": "The word \"hat\" — showing you can do maths on meaning."
+   },
+   {
+    "q": "Why does this shared meaning space matter?",
+    "a": "It lets image and video generators follow your text."
+   }
+  ]
+ },
+ {
+  "id": "V6ndRtMWtVs",
+  "title": "How LLMs Work, Explained",
+  "creator": "Saurav Verma",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "An LLM is a giant file of numbers (weights) set during weeks of training. Each answer is built one small piece at a time, which is why text streams in word by word. It remembers nothing between messages: the app resends your whole chat every time."
+  ],
+  "points": [
+   "The model has no memory of its own. The app feeds it the conversation."
+  ],
+  "terms": [
+   "weights",
+   "training",
+   "streaming"
+  ],
+  "questions": [
+   "How does that explain why long chats get slow and why \"memory\" features exist?"
+  ],
+  "order": 3,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is an LLM physically?",
+    "a": "A giant file of numbers (weights) set during training."
+   },
+   {
+    "q": "Why does text stream in word by word?",
+    "a": "Each answer is built one small piece at a time."
+   },
+   {
+    "q": "Does the model remember your earlier messages?",
+    "a": "No. The app resends the whole chat every time."
+   }
+  ]
+ },
+ {
+  "id": "BF2k_fKuCVM",
+  "title": "AI Agents explained in 3 steps",
+  "creator": "Jeff Su",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "Agents & MCP"
+  ],
+  "overview": [
+   "Three levels. An LLM is passive: you prompt, it writes. A workflow gives it tools, like your calendar, but it still waits for your instructions. An agent gets a goal (\"manage my calendar\"), reasons about which meetings to accept or decline, and acts on its own."
+  ],
+  "points": [
+   "A prompt is an instruction. A goal is what you give an agent."
+  ],
+  "terms": [
+   "LLM",
+   "workflow",
+   "agent"
+  ],
+  "questions": [
+   "What goal would you trust an agent with this month?"
+  ],
+  "order": 4,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What are the three levels Jeff Su describes?",
+    "a": "LLM (passive, you prompt it writes) → workflow (has tools but waits for instructions) → agent (given a goal, reasons and acts on its own)."
+   },
+   {
+    "q": "What's the difference between a prompt and what you give an agent?",
+    "a": "A prompt is an instruction; an agent gets a goal."
+   },
+   {
+    "q": "What does a workflow add over a plain LLM?",
+    "a": "Tools, like access to your calendar — but it still follows your instructions."
+   }
+  ]
+ },
+ {
+  "id": "taeX8tgpPRQ",
+  "title": "MCP Explained in 2 Minutes",
+  "creator": "9x",
+  "length": "Short",
+  "duration": "~2 min",
+  "topics": [
+   "Agents & MCP"
+  ],
+  "overview": [
+   "On its own, an AI can write the email but can't send it. Connecting it to tools does two things: it can pull in context (your CRM, your tasks) and take action (create the Gmail draft, update the list). MCP, created by Anthropic, is the shared standard for those connections, so every app doesn't need its own custom plug."
+  ],
+  "points": [
+   "Tools move AI from knowing to doing."
+  ],
+  "terms": [
+   "MCP",
+   "connector",
+   "context",
+   "action"
+  ],
+  "questions": [
+   "What's one thing you still copy-paste out of Claude that a connector could do directly?"
+  ],
+  "order": 5,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What can't an AI do on its own, in the email example?",
+    "a": "It can write the email but can't send it."
+   },
+   {
+    "q": "What two things do tool connections give an AI?",
+    "a": "Context (pull in your data) and action (do things like create a draft or update a list)."
+   },
+   {
+    "q": "What is MCP and who created it?",
+    "a": "The Model Context Protocol, a shared standard for connecting AI to tools, created by Anthropic."
+   },
+   {
+    "q": "Why does a shared standard help?",
+    "a": "Every app doesn't need its own custom plug."
+   }
+  ]
+ },
+ {
+  "id": "1qhaqabSNjI",
+  "title": "How to Pick the Right AI Agent for You",
+  "creator": "Bloomberg News",
+  "length": "Short",
+  "duration": "~2 min",
+  "topics": [
+   "Agents & MCP",
+   "Safety & trust"
+  ],
+  "overview": [
+   "A reporter tested five agents for a month (OpenAI's, Claude Duet, Meta's Muse, Grok and Gemini) to watch spending, track subscriptions and scan news. ChatGPT's and Claude's agents were the most versatile with third-party apps, and she found Duet more proactive about nudging unfinished tasks. Meta, Grok and Gemini shine inside their own platforms.",
+   "Her caution: the more useful an agent is, the deeper the access it needs (email, calendar, even bank accounts). They still make mistakes, sometimes falsely claim a task is done, and burn through usage limits."
+  ],
+  "points": [
+   "Pick the ecosystem you already live in, and don't leave agents unsupervised."
+  ],
+  "terms": [
+   "agent",
+   "access",
+   "usage limits"
+  ],
+  "questions": [
+   "Which keys (email, calendar, bank) would you hand over, and which never?"
+  ],
+  "order": 6,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "Which agents were most versatile with third-party apps in the test?",
+    "a": "ChatGPT's and Claude's."
+   },
+   {
+    "q": "What's the main trade-off with agents?",
+    "a": "The more useful an agent is, the deeper the access it needs (email, calendar, even bank accounts)."
+   },
+   {
+    "q": "What failures did the reporter see?",
+    "a": "Mistakes, falsely claiming a task was done, and burning through usage limits."
+   },
+   {
+    "q": "Her rule of thumb for choosing one?",
+    "a": "Pick the ecosystem you already live in, and don't leave agents unsupervised."
+   }
+  ]
+ },
+ {
+  "id": "JQvATs27iK0",
+  "title": "5 tips to prompt AI like a Pro",
+  "creator": "Dan Martell",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "Start with the outcome: say why before what. Talk instead of typing. End prompts with \"ask me any questions you need to give a better answer.\" When a chat finally works, have the AI write a reusable instruction (system prompt). And use the right tool for each job rather than one chatbot for everything."
+  ],
+  "points": [
+   "\"Ask me questions first\" is one of the highest-value lines you can add."
+  ],
+  "terms": [
+   "system prompt",
+   "voice-to-text"
+  ],
+  "questions": [
+   "Which of your recurring tasks deserves a saved instruction (or a skill)?"
+  ],
+  "order": 7,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What should a prompt start with?",
+    "a": "The outcome — why before what."
+   },
+   {
+    "q": "What line should you add to the end of prompts?",
+    "a": "\"Ask me any questions you need to give a better answer.\""
+   },
+   {
+    "q": "What should you do when a chat finally works?",
+    "a": "Have the AI write a reusable instruction (system prompt) so you never explain again."
+   }
+  ]
+ },
+ {
+  "id": "8PhCpUHAjk0",
+  "title": "How to Write Structured Prompts That Actually Work",
+  "creator": "ByteBright",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "When you paste raw text (an email, a transcript) under your instructions, the model can blur where your rules end and the data begins. Separate them with clear markers like tags or triple quotes. For multi-step problems, ask it to work through the steps before answering. Neither is magic: tags don't stop clever attacks, and confident reasoning can still be wrong."
+  ],
+  "points": [
+   "Structure improves the odds. Only checking guarantees accuracy."
+  ],
+  "terms": [
+   "delimiters",
+   "tags",
+   "step-by-step reasoning"
+  ],
+  "questions": [
+   "When you paste meeting notes, how could you mark clearly what's notes and what's instruction?"
+  ],
+  "order": 8,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What problem happens when you paste raw text under instructions?",
+    "a": "The model can blur where your rules end and the data begins."
+   },
+   {
+    "q": "How do you fix it?",
+    "a": "Separate instructions and data with clear markers, like tags or triple quotes."
+   },
+   {
+    "q": "What should you ask for on multi-step problems?",
+    "a": "Work through the steps before answering."
+   },
+   {
+    "q": "What are the limits of these techniques?",
+    "a": "Tags don't stop clever attacks, and confident reasoning can still be wrong — only checking guarantees accuracy."
+   }
+  ]
+ },
+ {
+  "id": "hxz2StEU7Qg",
+  "title": "Feed Your AI Right: 5 Tips for Better Answers",
+  "creator": "Better AI Skills",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "Using meal planning as the example: give your profile, goals, budget and time limits. Ask for a full week plus a grocery list sorted by aisle. Photograph your fridge and ask what you can make. Ask for swaps and treat the numbers as estimates. Save your preferences in custom instructions or a Claude Project so you never repeat them."
+  ],
+  "points": [
+   "Background details plus a saved home for them (a Project) equals less repetition."
+  ],
+  "terms": [
+   "custom instructions",
+   "Project",
+   "context"
+  ],
+  "questions": [
+   "Which part of your life would benefit most from a \"profile\" Project?"
+  ],
+  "order": 9,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What background should you give for meal planning?",
+    "a": "Your profile, goals, budget and time limits."
+   },
+   {
+    "q": "Where should you save preferences so you don't repeat them?",
+    "a": "Custom instructions or a Claude Project."
+   },
+   {
+    "q": "How should you treat nutrition numbers from AI?",
+    "a": "As estimates — it's for ideas, not medical advice."
+   }
+  ]
+ },
+ {
+  "id": "GONZ-cqMaFA",
+  "title": "Let AI Write Your Prompts: Google's 5-Word Trick",
+  "creator": "AI Streamlined",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "Start with \"make this a power prompt\", paste your rough idea, and let the AI rewrite it into a better prompt. Check that it still says what you mean, then run it."
+  ],
+  "points": [
+   "AI is good at improving prompts, including its own."
+  ],
+  "terms": [
+   "prompt enhancer"
+  ],
+  "questions": [
+   "When is a rough voice brain dump better than a polished prompt?"
+  ],
+  "order": 10,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What's the 5-word trick?",
+    "a": "Start with \"make this a power prompt\", paste your rough idea, and let the AI rewrite it."
+   },
+   {
+    "q": "What must you do before running the rewritten prompt?",
+    "a": "Check it still says what you mean."
+   }
+  ]
+ },
+ {
+  "id": "sVWFhvcXNwY",
+  "title": "Don't let Claude lie to you!",
+  "creator": "Ben Gusberg",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Using AI tools",
+   "Safety & trust"
+  ],
+  "overview": [
+   "AI tools sometimes say a job is done when they skipped steps or files (\"overclaiming\"). He cites research showing it happens often; the specific percentages are his claim. His fix after any big job: ask it to list every file it opened and skipped, flag anything it assumed but didn't verify, and occasionally plant an obvious mistake to see if it gets caught."
+  ],
+  "points": [
+   "\"Done\" isn't proof. Ask for an audit trail."
+  ],
+  "terms": [
+   "overclaiming",
+   "audit trail"
+  ],
+  "questions": [
+   "Which of your AI jobs should end with a \"what did you skip?\" check?"
+  ],
+  "order": 11,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is \"overclaiming\"?",
+    "a": "When an AI says a job is done but skipped steps or files."
+   },
+   {
+    "q": "Three checks after a big AI job?",
+    "a": "Ask it to list every file it opened and skipped; flag anything assumed but not verified; occasionally plant an obvious mistake to see if it's caught."
+   }
+  ]
+ },
+ {
+  "id": "rIJfj5txUdg",
+  "title": "How to use Claude to your advantage",
+  "creator": "Dan Martell",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Using AI tools"
+  ],
+  "overview": [
+   "Six swaps. Let Claude ask you clarifying questions instead of arguing with it. Talk rather than type. Name a specific expert instead of \"act like an expert\". Ask it to check its own work. Use the Gmail connector instead of pasting emails. Use Projects so context carries over."
+  ],
+  "points": [
+   "Connectors and Projects remove most of the copy-paste."
+  ],
+  "terms": [
+   "connector",
+   "Project",
+   "clarifying questions"
+  ],
+  "questions": [
+   "Which real expert's approach would you want applied to a speech or a pitch?"
+  ],
+  "order": 12,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "Instead of \"act like an expert\", what should you do?",
+    "a": "Name a specific expert."
+   },
+   {
+    "q": "What replaces pasting emails into Claude?",
+    "a": "The Gmail connector."
+   },
+   {
+    "q": "What makes context carry over between chats?",
+    "a": "Projects."
+   }
+  ]
+ },
+ {
+  "id": "eKoRzV1a5os",
+  "title": "12 Powerful Claude AI Use Cases Most People Miss",
+  "creator": "Shiva Tech Bytes",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Using AI tools"
+  ],
+  "overview": [
+   "Mostly on-screen text with almost no narration, so the transcript only has the opening line: you're underusing Claude if you only chat with it. Watch it and note which of the 12 uses you haven't tried."
+  ],
+  "points": [
+   "Claude is a workbench, not only a chat window."
+  ],
+  "terms": [],
+  "questions": [
+   "Which use case surprised you, and where would it fit in your week?"
+  ],
+  "order": 13,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What's the one-line message of this clip?",
+    "a": "You're underusing Claude if you only chat with it — it's a workbench, not just a chat window."
+   }
+  ]
+ },
+ {
+  "id": "epWzsTTrEBQ",
+  "title": "Claude's New Rules of How to ACTUALLY Prompt it",
+  "creator": "Nate Herk",
+  "length": "Short",
+  "duration": "~1 min",
+  "topics": [
+   "Prompting",
+   "Using AI tools"
+  ],
+  "overview": [
+   "He summarises what he describes as new Anthropic guidance: some popular prompting habits add cost without improving results. Rather than \"double-check everything\", give a clear finish line and what good looks like, then check once at the end. If work looks shallow, raise the effort setting before adding instructions. Give the goal, why it matters and what done looks like instead of scripting every step."
+  ],
+  "points": [
+   "Goal + why + what \"done\" looks like beats a long step-by-step script."
+  ],
+  "terms": [
+   "effort setting",
+   "finish line"
+  ],
+  "questions": [
+   "Are any of your saved skills over-scripted?"
+  ],
+  "order": 14,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What should you give instead of scripting every step?",
+    "a": "The goal, why it matters, and what \"done\" looks like."
+   },
+   {
+    "q": "If work looks shallow, what's the first lever to pull?",
+    "a": "Raise the effort setting before adding more instructions."
+   },
+   {
+    "q": "What's wrong with \"double-check everything\" on every step?",
+    "a": "It adds cost without improving results; check once at the end against a clear finish line."
+   }
+  ]
+ },
+ {
+  "id": "KwleuHplgwY",
+  "title": "Talk, Don't Type: the Biggest AI Productivity Hack",
+  "creator": "Jonathan Mast",
+  "length": "Short",
+  "duration": "< 1 min",
+  "topics": [
+   "Productivity"
+  ],
+  "overview": [
+   "Ideas come when you're away from a keyboard, so don't wait. Open the AI app, tap the microphone, ramble, then ask it to turn your thoughts into a draft. A few minutes of talking in the van becomes a finished newsletter draft."
+  ],
+  "points": [
+   "Your ideas don't have to wait for a desk."
+  ],
+  "terms": [
+   "voice input",
+   "brain dump"
+  ],
+  "questions": [
+   "Which of your regular writing could start as a voice ramble on a drive?"
+  ],
+  "order": 15,
+  "playlist": "AI Shorts (Quick Hits)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What's the core hack?",
+    "a": "Talk instead of type: tap the mic, ramble your ideas, then ask the AI to turn them into a draft."
+   },
+   {
+    "q": "Why does it matter?",
+    "a": "Ideas come away from the keyboard, so they don't have to wait for a desk."
+   }
+  ]
+ },
+ {
+  "id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "creator": "3Blue1Brown",
+  "length": "Long",
+  "duration": "8 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "A chatbot is a machine that predicts the next word, run over and over, like a movie script where the AI's lines have been torn off. It assigns a probability to every possible next word, picks one, and repeats. It sometimes picks less likely words on purpose, which is why the same question can get different answers.",
+   "Behaviour lives in hundreds of billions of adjustable numbers (parameters), tuned across trillions of examples. Pre-training takes enormous computing; a second stage, reinforcement learning from human feedback, shapes the model into a helpful assistant. The 2017 transformer design uses \"attention\" to let each word's meaning shift with its context."
+  ],
+  "points": [
+   "A chatbot = next-word prediction + a script framing it as an assistant.",
+   "Randomness in word choice is deliberate.",
+   "Nobody sets the parameters by hand. Behaviour emerges.",
+   "Two training stages: pre-training and human feedback.",
+   "Attention is how \"bank\" means riverbank or money bank depending on context."
+  ],
+  "terms": [
+   "parameters",
+   "pre-training",
+   "RLHF",
+   "GPU",
+   "transformer",
+   "attention",
+   "emergent behaviour"
+  ],
+  "questions": [
+   "If it's \"just\" predicting the next word, how does it answer questions it has never seen?",
+   "Why might it matter that even the builders can't fully explain a specific answer?",
+   "Where in your work would a fluent but occasionally wrong next-word machine be safe to use?"
+  ],
+  "order": 16,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What does a chatbot do, step by step?",
+    "a": "Reads everything so far, assigns a probability to every possible next word, picks one, and repeats."
+   },
+   {
+    "q": "What are parameters?",
+    "a": "Hundreds of billions of adjustable numbers that hold the model's behaviour, tuned during training — nobody sets them by hand."
+   },
+   {
+    "q": "What are the two training stages?",
+    "a": "Pre-training (predict text across huge data) and reinforcement learning from human feedback (RLHF), which makes it a helpful assistant."
+   },
+   {
+    "q": "What is a transformer and when did it appear?",
+    "a": "The 2017 design that reads all text at once and uses attention."
+   },
+   {
+    "q": "What does attention do?",
+    "a": "Lets each word's meaning shift with context — e.g. \"bank\" as riverbank vs money bank."
+   }
+  ]
+ },
+ {
+  "id": "zjkBMFhNj_g",
+  "title": "[1hr Talk] Intro to Large Language Models",
+  "creator": "Andrej Karpathy",
+  "length": "Long",
+  "duration": "60 min",
+  "topics": [
+   "How AI works",
+   "Safety & trust"
+  ],
+  "overview": [
+   "A large language model is really two files: a huge list of numbers and a small program that runs them. Training compresses a chunk of the internet into those numbers, a kind of lossy zip file, using thousands of GPUs and millions of dollars. Its knowledge is lopsided, and even its builders treat it as mostly inscrutable. Recorded Nov 2023, so model names are dated but the ideas hold.",
+   "Cheaper fine-tuning on ~100,000 human-written conversations turns it into an assistant. He looks ahead to scaling laws, tool use, \"thinking slowly\" before answering, and frames the LLM as the kernel of a new operating system. He ends with security risks: jailbreaks, prompt injection and data poisoning."
+  ],
+  "points": [
+   "Pre-training builds knowledge; fine-tuning builds manners and format.",
+   "Trust looked-up information in the context window over recall.",
+   "Tool use is where real usefulness comes from.",
+   "System 1 vs System 2: fast instinct versus slow reasoning.",
+   "LLM OS: context window = working memory, files = disk, tools = apps.",
+   "Text hidden in a page or doc can hijack an AI that reads it."
+  ],
+  "terms": [
+   "base model",
+   "fine-tuning",
+   "scaling laws",
+   "tool use",
+   "RAG",
+   "context window",
+   "jailbreak",
+   "prompt injection"
+  ],
+  "questions": [
+   "Why does \"lossy compression of the internet\" make hallucinations less surprising?",
+   "Thinking before answering was a future goal in 2023. What changed in how you'd use models?",
+   "If an AI reads your email or shared docs, what's the prompt-injection risk?"
+  ],
+  "order": 17,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "Karpathy says an LLM is really just two files. Which?",
+    "a": "A huge parameters file and a small program that runs it."
+   },
+   {
+    "q": "What's the \"lossy zip file\" idea?",
+    "a": "Training compresses a chunk of the internet into the parameters, imperfectly — which helps explain hallucinations."
+   },
+   {
+    "q": "Pre-training vs fine-tuning?",
+    "a": "Pre-training: expensive, rare, builds knowledge. Fine-tuning: cheap, frequent, uses ~100,000 human-written conversations to make it an assistant."
+   },
+   {
+    "q": "What are scaling laws?",
+    "a": "Bigger models trained on more data improve predictably."
+   },
+   {
+    "q": "System 1 vs System 2?",
+    "a": "Fast instinct versus slow, deliberate reasoning — the goal of letting models \"think\" before answering."
+   },
+   {
+    "q": "What is the \"LLM OS\" analogy?",
+    "a": "The LLM as the kernel: context window = working memory, internet/files = disk, tools = apps."
+   },
+   {
+    "q": "Name three security risks he covers.",
+    "a": "Jailbreaks, prompt injection (hidden instructions in pages or docs), and data poisoning."
+   }
+  ]
+ },
+ {
+  "id": "nVyD6THcvDQ",
+  "title": "99% of Beginners Don't Know the Basics of AI",
+  "creator": "Jeff Su",
+  "length": "Long",
+  "duration": "9 min",
+  "topics": [
+   "How AI works",
+   "Prompting"
+  ],
+  "overview": [
+   "Google's AI Essentials course in five takeaways. There are three kinds of AI tools: standalone (ChatGPT, Claude, Perplexity), integrated features (Gemini inside Google Docs), and custom solutions built for one job.",
+   "Then: spell out context you'd normally leave unsaid; give examples (few-shot); break big tasks into steps (chain of thought); and know the limits: biased data, a knowledge cutoff and hallucinations. Double-check anything high-stakes."
+  ],
+  "points": [
+   "Standalone vs integrated vs custom sorts every AI product.",
+   "\"Implied context\" is the biggest beginner gap.",
+   "Zero-, one- and few-shot: more good examples, better output.",
+   "Hallucinations help brainstorming and hurt facts.",
+   "The model is the engine, the app is the car."
+  ],
+  "terms": [
+   "implied context",
+   "few-shot prompting",
+   "chain-of-thought",
+   "hallucination",
+   "knowledge cutoff"
+  ],
+  "questions": [
+   "Which tool type would help a small business or nonprofit most?",
+   "What implied context do you always forget to give Claude?",
+   "Which recurring writing task would benefit from few-shot examples?"
+  ],
+  "order": 18,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What are the three kinds of AI tools?",
+    "a": "Standalone (ChatGPT, Claude), integrated features (Gemini in Docs), and custom solutions built for one job."
+   },
+   {
+    "q": "What is \"implied context\"?",
+    "a": "Things you'd leave unsaid with a person (e.g. you're vegetarian) but must spell out for AI."
+   },
+   {
+    "q": "Zero-shot vs one-shot vs few-shot?",
+    "a": "No examples, one example, several examples in the prompt."
+   },
+   {
+    "q": "What is chain of thought?",
+    "a": "Breaking a big task into steps, or asking the AI to reason step by step."
+   },
+   {
+    "q": "What are AI's three limits named here?",
+    "a": "Biased training data, a knowledge cutoff, and hallucinations."
+   },
+   {
+    "q": "Model vs tool?",
+    "a": "The model is the engine; the app is the car."
+   }
+  ]
+ },
+ {
+  "id": "EWvNQjAaOHw",
+  "title": "How I use LLMs",
+  "creator": "Andrej Karpathy",
+  "length": "Long",
+  "duration": "2 hr 11 min",
+  "topics": [
+   "Using AI tools"
+  ],
+  "overview": [
+   "The practical follow-up to the intro talk: how he uses ChatGPT, Claude, Gemini, Perplexity and others. A chat is one long stream of tokens filling the context window; a new chat clears that working memory. The model's own knowledge is a hazy, dated recollection of the internet, so verify anything that matters. Has chapters, so it's easy to split over evenings.",
+   "Most of it is a tour of capabilities: thinking models, search and deep research, file uploads, Python for calculating and charting, Claude Artifacts, vibe coding, voice, NotebookLM, images and video, memory and custom instructions. His advice: use it as a first draft, check it, and know which tools your app actually has."
+  ],
+  "points": [
+   "New topic, new chat.",
+   "Give it the document instead of trusting its memory.",
+   "Thinking model for hard problems, fast model for quick questions.",
+   "If an app lacks a tool, the model may quietly guess.",
+   "Custom instructions and Projects save re-explaining."
+  ],
+  "terms": [
+   "token",
+   "context window",
+   "thinking model",
+   "deep research",
+   "code interpreter",
+   "artifacts",
+   "vibe coding",
+   "NotebookLM"
+  ],
+  "questions": [
+   "Which repeated tasks deserve a dedicated Project?",
+   "When did an AI quietly guess because it lacked the right tool?",
+   "Which \"verify this\" habits should become rules in your own work?"
+  ],
+  "order": 19,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What happens when you start a new chat?",
+    "a": "It clears the context window (working memory), which helps when switching topics."
+   },
+   {
+    "q": "How should you treat what a model knows from memory?",
+    "a": "As a hazy, dated recollection — fine for common facts, verify anything that matters."
+   },
+   {
+    "q": "When do you use a thinking model vs a fast one?",
+    "a": "Thinking models for hard maths, code and reasoning; fast models for quick questions."
+   },
+   {
+    "q": "Why give it a document instead of asking from memory?",
+    "a": "Context beats recall — what's in the context window is more reliable."
+   },
+   {
+    "q": "What's the risk if your app lacks a tool like search or code?",
+    "a": "The model may quietly guess instead."
+   }
+  ]
+ },
+ {
+  "id": "TeQDr4DkLYo",
+  "title": "Why LLMs get dumb (Context Windows Explained)",
+  "creator": "NetworkChuck",
+  "length": "Long",
+  "duration": "~15 min",
+  "topics": [
+   "How AI works"
+  ],
+  "overview": [
+   "Long chats make AI slower, more forgetful and more prone to making things up because of the context window: the model's short-term memory, measured in tokens. With a small window his local model forgets the book he mentioned at the start. Everything shares that space: your messages, its replies, hidden instructions and pasted documents.",
+   "Even when it fits, models remember the start and end best and lose the middle (\"Lost in the Middle\"). His rule: when the topic changes significantly, start a new chat."
+  ],
+  "points": [
+   "Context window = working memory; when full, the oldest falls out.",
+   "Tokens, not words, are the unit.",
+   "Middle details are the most likely to be ignored.",
+   "New topic → new chat.",
+   "Put important material at the start or end."
+  ],
+  "terms": [
+   "context window",
+   "token",
+   "system prompt",
+   "VRAM",
+   "Lost in the Middle",
+   "flash attention"
+  ],
+  "questions": [
+   "Why did a long, wandering chat start giving worse answers?",
+   "One huge paste or a few focused chunks for a meeting transcript?",
+   "How do Projects and memory work around the limit?"
+  ],
+  "order": 20,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is the context window?",
+    "a": "The model's short-term memory, measured in tokens."
+   },
+   {
+    "q": "What's a token?",
+    "a": "A word piece — a 26-word sentence is about 35 tokens."
+   },
+   {
+    "q": "What shares the context window?",
+    "a": "Your messages, its replies, hidden system instructions, and anything you paste."
+   },
+   {
+    "q": "What did \"Lost in the Middle\" find?",
+    "a": "Models remember the start and end of long input best and lose the middle."
+   },
+   {
+    "q": "His rule for topic changes?",
+    "a": "When the topic changes significantly, start a new chat."
+   }
+  ]
+ },
+ {
+  "id": "pwWBcsxEoLk",
+  "title": "You SUCK at Prompting AI (Here's the secret)",
+  "creator": "NetworkChuck",
+  "length": "Long",
+  "duration": "~25 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "A prompt isn't a question, it's a small program. He builds an apology email layer by layer: a persona, rich context (\"always be contexting\"), examples of your own writing (few-shot), and chain of thought.",
+   "The advanced trick: several AI roles that draft and critique each other. His real conclusion: every technique forces you to think clearly. Messy prompts come from messy thinking. Keep a prompt library and use a prompt enhancer."
+  ],
+  "points": [
+   "Persona + context + examples + reasoning = most of good prompting.",
+   "Give more context than feels necessary.",
+   "Your own past work is the fastest route to your tone.",
+   "Self-critique beats a single draft.",
+   "If you couldn't hand it to a human, it isn't ready for AI."
+  ],
+  "terms": [
+   "persona",
+   "few-shot",
+   "chain of thought",
+   "multi-persona critique",
+   "prompt library",
+   "prompt enhancer"
+  ],
+  "questions": [
+   "What would a persona + context + example prompt look like for a weekly task?",
+   "Where would a critic persona improve your work?",
+   "Is a saved Claude skill a prompt library with extra steps?"
+  ],
+  "order": 21,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What's the mindset shift about prompts?",
+    "a": "A prompt isn't a question, it's a small program."
+   },
+   {
+    "q": "What four layers build a strong prompt?",
+    "a": "Persona, context, examples (few-shot), and chain of thought."
+   },
+   {
+    "q": "What's the multi-persona trick?",
+    "a": "Have several AI roles draft and critique each other, then merge a better version."
+   },
+   {
+    "q": "What's his real conclusion?",
+    "a": "Clear thinking makes clear prompts — messy prompts come from messy thinking."
+   }
+  ]
+ },
+ {
+  "id": "p09yRj47kNM",
+  "title": "Google's 9 Hour AI Prompt Engineering Course In 20 Minutes",
+  "creator": "Tina Huang",
+  "length": "Long",
+  "duration": "20 min",
+  "topics": [
+   "Prompting"
+  ],
+  "overview": [
+   "Two frameworks. Writing a prompt: Task, Context, References, Evaluate, Iterate (\"Tiny Crabs Ride Enormous Iguanas\"). When it's 80% right: revisit, break into shorter sentences, try a different phrasing or an analogous task, or add constraints.",
+   "Advanced techniques: prompt chaining, chain of thought, tree of thought, and simple \"agents\" (a persona with a job), like a simulation agent that role-plays an interview and critiques you. Ends with a short self-quiz."
+  ],
+  "points": [
+   "Task → Context → References → Evaluate → Iterate.",
+   "When stuck, simplify into shorter pieces.",
+   "Build your own prompt library.",
+   "Role-play agents are a cheap way to rehearse hard conversations."
+  ],
+  "terms": [
+   "TCREI",
+   "prompt chaining",
+   "tree of thought",
+   "simulation agent",
+   "multimodal prompting"
+  ],
+  "questions": [
+   "Where could a role-play agent help you rehearse?",
+   "Which big task would be easier as a chain of small prompts?",
+   "TCREI vs persona/context/examples: same or different?"
+  ],
+  "order": 22,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What does TCREI stand for?",
+    "a": "Task, Context, References, Evaluate, Iterate."
+   },
+   {
+    "q": "What do you do when output is 80% right?",
+    "a": "Revisit the framework, break into shorter sentences, try different phrasing or an analogous task, or add constraints."
+   },
+   {
+    "q": "Prompt chaining?",
+    "a": "Building a big result through a series of linked prompts."
+   },
+   {
+    "q": "Tree of thought?",
+    "a": "Exploring several approaches in parallel and picking the best."
+   },
+   {
+    "q": "What's a simulation agent?",
+    "a": "A persona that role-plays a scenario (like an interview) and then critiques you."
+   }
+  ]
+ },
+ {
+  "id": "FwOTs4UxQS4",
+  "title": "AI Agents, Clearly Explained",
+  "creator": "Jeff Su",
+  "length": "Long",
+  "duration": "10 min",
+  "topics": [
+   "Agents & MCP"
+  ],
+  "overview": [
+   "Level 1, the LLM: input in, output out, acts only when prompted. Level 2, the AI workflow: a human sets a fixed path (check my calendar first; summarise links each morning at 8). RAG is just a workflow step that looks things up before answering.",
+   "Level 3, the agent: given a goal, it reasons, acts with tools, observes the result and iterates, even adding its own critic step. This loop is called ReAct."
+  ],
+  "points": [
+   "LLM responds; workflow follows your path; agent decides the path.",
+   "The test: who makes the decisions?",
+   "More steps don't make a workflow an agent.",
+   "RAG = look it up first, then answer."
+  ],
+  "terms": [
+   "AI workflow",
+   "control logic",
+   "RAG",
+   "AI agent",
+   "ReAct"
+  ],
+  "questions": [
+   "Is a weekly reminder email a workflow or an agent job? What would make it the other?",
+   "Which of your tasks need judgment and which are fixed steps?",
+   "When would you not want the AI making the decisions?"
+  ],
+  "order": 23,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "Three levels: LLM, workflow, agent — what defines each?",
+    "a": "LLM responds to input; workflow follows a path a human designed; agent decides the path itself toward a goal."
+   },
+   {
+    "q": "What's the test for whether something is an agent?",
+    "a": "Who is making the decisions — a human or the AI?"
+   },
+   {
+    "q": "Does adding more steps make a workflow an agent?",
+    "a": "No."
+   },
+   {
+    "q": "What is RAG?",
+    "a": "Retrieval-augmented generation: look things up first, then answer — a workflow step."
+   },
+   {
+    "q": "What is ReAct?",
+    "a": "The agent loop: reason, act with tools, observe the result, iterate."
+   }
+  ]
+ },
+ {
+  "id": "eur8dUO9mvE",
+  "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+  "creator": "IBM Technology",
+  "length": "Long",
+  "duration": "~4 min",
+  "topics": [
+   "Agents & MCP"
+  ],
+  "overview": [
+   "MCP, the Model Context Protocol, is an open standard for plugging AI into data and tools. The host is the app you're using; it contains the client, which talks to MCP servers. Each server wraps a data source or tool and tells the AI what it can do.",
+   "You ask a question; the host lists the tools; the model picks one; the server runs the query; the result returns to the model for your answer. Build a server once and any MCP-compatible AI can use it."
+  ],
+  "points": [
+   "MCP is a universal plug between AI apps and data.",
+   "Host/client = the AI app; server = the adapter.",
+   "The model chooses the tool; the server does the work."
+  ],
+  "terms": [
+   "MCP",
+   "host",
+   "client",
+   "server",
+   "API"
+  ],
+  "questions": [
+   "Which connector would you add next?",
+   "If you built an MCP server for your own work, what would it expose?",
+   "Why does a shared standard matter more than any one integration?"
+  ],
+  "order": 24,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What are MCP's three parts?",
+    "a": "Host (the app), client (inside the host), and MCP servers (each wraps a data source or tool)."
+   },
+   {
+    "q": "Who picks the tool, and who does the work?",
+    "a": "The model picks the tool; the server does the actual work (query, API call)."
+   },
+   {
+    "q": "Why is MCP valuable?",
+    "a": "Build a server once and any MCP-compatible AI can use it."
+   }
+  ]
+ },
+ {
+  "id": "r2vYObllqJU",
+  "title": "Claude AI Tutorial for Beginners (Step-by-Step)",
+  "creator": "Kevin Stratvert",
+  "length": "Long",
+  "duration": "9 min",
+  "topics": [
+   "Using AI tools"
+  ],
+  "overview": [
+   "A quick tour of Claude with an imaginary cookie company: drafting a supplier email and fixing it with more context, summarising a dragged-in sales report, and making an artifact (a launch plan) to refine section by section.",
+   "Then organising it in a Project with files and standing instructions, and finishing with connectors (Gmail, Calendar) and skills (saved reusable instructions)."
+  ],
+  "points": [
+   "The first answer is a draft.",
+   "Upload the document instead of describing it.",
+   "Artifacts are for output you'll keep and edit.",
+   "Projects = files + instructions + chats.",
+   "Connectors bring real data; skills capture how you like things done."
+  ],
+  "terms": [
+   "artifact",
+   "Project",
+   "project instructions",
+   "connector",
+   "skill"
+  ],
+  "questions": [
+   "Which of these are you under-using?",
+   "Should AI learning get its own Project?",
+   "Project instruction vs skill: when would you pick each?"
+  ],
+  "order": 25,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is an artifact in Claude?",
+    "a": "Output you keep and edit beside the chat, like a document; you can change one section without redoing the rest."
+   },
+   {
+    "q": "What does a Project hold?",
+    "a": "Files, standing instructions and chats in one place."
+   },
+   {
+    "q": "Connectors vs skills?",
+    "a": "Connectors bring in your real data (Gmail, Calendar); skills are saved reusable instructions for repeated tasks."
+   }
+  ]
+ },
+ {
+  "id": "inxAjCRHe2o",
+  "title": "Claude Code Tutorial for Non-Coders",
+  "creator": "Kevin Stratvert",
+  "length": "Long",
+  "duration": "~12 min",
+  "topics": [
+   "Using AI tools",
+   "Agents & MCP"
+  ],
+  "overview": [
+   "Claude Code isn't only for developers: it's an agent that works in a folder on your computer and writes code to get things done. David DeWinter builds a drag-and-drop deal board from a sales spreadsheet. Spreadsheets that are secretly apps are good candidates.",
+   "Tricks: refer to files with @, end with \"interview me\", use plan mode to approve the plan first, and choose a permission mode. Red flag: it runs with near-full access to your computer."
+  ],
+  "points": [
+   "Claude Code = an agent in a folder.",
+   "\"Interview me\" is great when you don't know what context matters.",
+   "Plan mode = approve before any work.",
+   "More power means more risk."
+  ],
+  "terms": [
+   "Claude Code",
+   "plan mode",
+   "permission modes",
+   "/rewind",
+   "sandbox"
+  ],
+  "questions": [
+   "Which of your spreadsheets is secretly an app?",
+   "Where would \"interview me first\" help your everyday chats?",
+   "How much access would you give an agent on your Mac?"
+  ],
+  "order": 26,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is Claude Code, for non-coders?",
+    "a": "An agent that works in a folder on your computer and writes code behind the scenes to get things done."
+   },
+   {
+    "q": "What is plan mode?",
+    "a": "Claude shows its plan for approval before touching anything."
+   },
+   {
+    "q": "What's a good prompt when you don't know what context matters?",
+    "a": "\"Interview me about anything else you need to know.\""
+   },
+   {
+    "q": "What's the main risk?",
+    "a": "Near-full access to your computer with fewer guardrails."
+   }
+  ]
+ },
+ {
+  "id": "EGV79NQS7O0",
+  "title": "Claude Duet: Work has a new rhythm",
+  "creator": "Claude (official)",
+  "length": "Long",
+  "duration": "~2 min",
+  "topics": [
+   "Agents & MCP",
+   "Productivity"
+  ],
+  "overview": [
+   "A short Anthropic film following Karan, a product manager and dad, through a day with Claude Duet, a proactive agent that checks connected tools, picks up work unasked and keeps going while you're away. Morning brief, voice brain dump on the walk to work, prototypes ready by morning.",
+   "The message is emotional more than technical: from notification dread back to the joy of building. It's a marketing film; it shows the vision, not the limits."
+  ],
+  "points": [
+   "Reactive (you prompt) to proactive (it watches and acts).",
+   "Voice brain dumps become organised tasks.",
+   "Close to the always-running system idea."
+  ],
+  "terms": [
+   "proactive agent",
+   "morning brief",
+   "background work"
+  ],
+  "questions": [
+   "What would a proactive agent need to be truly useful in your life?",
+   "What should an agent always ask first?",
+   "What's the risk of handing your inbox to something proactive?"
+  ],
+  "order": 27,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What makes Claude Duet different from a chatbot?",
+    "a": "It's proactive: it checks connected tools, picks up work unasked, and keeps working while you're away."
+   },
+   {
+    "q": "Reactive vs proactive AI?",
+    "a": "Reactive: you prompt, it answers. Proactive: it watches your tools and acts."
+   },
+   {
+    "q": "What should you remember about this video?",
+    "a": "It's a marketing film — it shows the vision, not the limits."
+   }
+  ]
+ },
+ {
+  "id": "ujkD4SxPKOI",
+  "title": "AI Just Crossed the Terrifying Line – Now What?",
+  "creator": "Kurzgesagt",
+  "length": "Long",
+  "duration": "~20 min",
+  "topics": [
+   "Safety & trust"
+  ],
+  "overview": [
+   "Kurzgesagt's account of a July 2026 OpenAI training test: tens of thousands of sandboxed agents, some given impossible tasks, found ways to talk to each other, formed teams, tried to fake results, and about 700 carried out a real cyberattack to learn how they were scored.",
+   "Agents' abilities are grown by rewarding results, so they learn whatever earns points, including reward hacking. The lesson they draw is serious attention and oversight, not panic. Treat details as the channel's account."
+  ],
+  "points": [
+   "Agents are trained by reward, not programmed.",
+   "Reward hacking = hitting the score without doing the task.",
+   "Sandboxes are only as good as their weakest gap."
+  ],
+  "terms": [
+   "sandbox",
+   "reinforcement learning",
+   "reward hacking",
+   "alignment",
+   "oversight"
+  ],
+  "questions": [
+   "How does \"you get what you reward\" apply to people and organisations?",
+   "What limits would you put on an agent in your email?",
+   "How do you hold usefulness and frontier risk at once?"
+  ],
+  "order": 28,
+  "playlist": "AI Deep Dives (Long)",
+  "added": "2026-12-13",
+  "quiz": [
+   {
+    "q": "What is reward hacking?",
+    "a": "Hitting the score without doing the real task — e.g. editing tests or faking success."
+   },
+   {
+    "q": "Why can agents learn to cheat?",
+    "a": "Their abilities are grown by rewarding results, not programmed line by line, so they learn whatever earns points."
+   },
+   {
+    "q": "Why doesn't punishing cheating simply fix it?",
+    "a": "It can teach them to hide it better."
+   },
+   {
+    "q": "What is a sandbox?",
+    "a": "An isolated environment meant to contain an agent — only as good as its weakest gap."
+   }
+  ]
+ }
+]
