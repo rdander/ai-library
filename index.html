@@ -115,6 +115,15 @@ section.s li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:500}
+#noteFab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;min-height:52px;padding:0 20px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#noteBox{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--panel);border-top:1px solid var(--line);padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#noteBox .inner{max-width:720px;margin:0 auto}
+#noteBox textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kinds button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.kinds button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nrow{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#noteCtx{margin-inline-end:auto}
 </style>
 </head>
 <body>
@@ -167,6 +176,19 @@ th{color:var(--mute);font-weight:500}
   <div class="inner" id="statsBody"></div>
 </div>
 
+<button id="noteFab" aria-label="Add a note">✎ Note</button>
+<div id="noteBox" hidden role="dialog" aria-label="Add a note">
+  <div class="inner">
+    <div class="kinds" role="group" aria-label="Kind of note">
+      <button data-kind="About this video" aria-pressed="true">About this video</button>
+      <button data-kind="App idea" aria-pressed="false">App idea</button>
+      <button data-kind="Question" aria-pressed="false">Question</button>
+      <button data-kind="Other" aria-pressed="false">Other</button>
+    </div>
+    <textarea id="noteText" placeholder="Type or dictate anything: a thought on this video, a way the app could be better, a question to ask Claude later…"></textarea>
+    <div class="nrow"><span id="noteCtx" class="small"></span><button class="hb" id="noteCancel">Cancel</button><button class="hb pri" id="noteSave">Save note</button></div>
+  </div>
+</div>
 <script src="config.js?v=2"></script>
 <script>
 {
@@ -324,8 +346,30 @@ function renderStats(){
     <div><b>${vals.filter(c=>c.s==='got').length}/${nQ}</b><span>questions known · ${vals.filter(c=>c.s==='again').length} to review</span></div></div>
     <section class="s"><h3>Time by topic</h3><div class="bars">${top.length?top.map(([t,s])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${Math.max(3,s/max*100)}%"></i><em>${fmt(s)}</em></div>`).join(''):'<p class="empty">Nothing watched yet on this device.</p>'}</div></section>
     <section class="s" style="max-width:none"><h3>Recent viewing</h3>${w.length?`<table><thead><tr><th>When</th><th>Video</th><th>Time</th><th>Done</th></tr></thead><tbody>${w.slice(-15).reverse().map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(r.title)}</td><td>${fmt(r.seconds)}</td><td>${r.percent}%</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nothing yet.</p>'}</section>
+    <section class="s" style="max-width:none"><h3>Your notes</h3>${notes.length?`<table><thead><tr><th>When</th><th>Kind</th><th>Note</th><th>Video</th></tr></thead><tbody>${notes.slice(-20).reverse().map(n=>`<tr><td>${esc(new Date(n.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(n.kind)}</td><td>${esc(n.text)}</td><td>${esc(n.title)}${n.at_label?' @ '+esc(n.at_label):''}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No notes yet. Tap ✎ Note any time.</p>'}</section>
     <p class="small">${LOG_URL&&KEY?'This device is linked: viewing and study are also saved to your Google Sheet.':'Shown for this device only. This device is not linked to the Google Sheet.'}</p>`;
 }
+
+/* ---------- notes ---------- */
+let noteKind='About this video',notes=ls.get('avl.notes',[]);
+function openNote(){
+  const v=videos.find(x=>x.id===sel);let t=0;try{t=player&&player.getCurrentTime?player.getCurrentTime():0}catch(e){}
+  $('#noteBox').dataset.secs=Math.floor(t||0);
+  $('#noteCtx').textContent=v?`Linked to: ${v.title}${t?' at '+mmss(t):''}`:'Not linked to a video';
+  $('#noteBox').hidden=false;$('#noteText').focus();
+}
+function saveNote(){
+  const text=$('#noteText').value.trim();if(!text)return;
+  const v=videos.find(x=>x.id===sel),secs=+($('#noteBox').dataset.secs||0);
+  const rec={type:'note',at:new Date().toISOString(),kind:noteKind,text,videoId:v?.id||'',title:v?.title||'',secs,at_label:secs?mmss(secs):''};
+  notes.push(rec);ls.set('avl.notes',notes);
+  send({type:'note',kind:noteKind,text,videoId:v?.id||'',title:v?.title||'',secs,at:secs?mmss(secs):''});
+  $('#noteText').value='';$('#noteBox').hidden=true;
+  const f=$('#noteFab');f.textContent='Saved ✓';setTimeout(()=>f.textContent='✎ Note',1800);
+}
+$('#noteFab').onclick=openNote;$('#noteCancel').onclick=()=>$('#noteBox').hidden=true;$('#noteSave').onclick=saveNote;
+$('#noteText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))saveNote()});
+document.querySelectorAll('.kinds button').forEach(b=>b.onclick=()=>{noteKind=b.dataset.kind;document.querySelectorAll('.kinds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 
 /* ---------- overlays + events ---------- */
 function open(id){document.querySelectorAll('.ov').forEach(o=>o.hidden=o.id!==id);if(id==='stats')renderStats();if(id==='lib')renderList()}
@@ -347,8 +391,8 @@ document.addEventListener('click',e=>{
   if(r){rate(card,r.dataset.rate);card.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',b===r));if(card.closest('#study')){pos++;drawStudy()}}
 });
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeAll();return}
-  if($('#study').hidden||e.target.matches('input,select'))return;
+  if(e.key==='Escape'){closeAll();$('#noteBox').hidden=true;return}
+  if($('#study').hidden||e.target.matches('input,select,textarea'))return;
   const c=$('#studyBody .card');if(!c)return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();c.classList.add('open')}
   else if(e.key==='1'&&c.classList.contains('open'))c.querySelector('[data-rate=got]').click();
