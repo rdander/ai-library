@@ -175,7 +175,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LOG_URL=(window.CONFIG&&window.CONFIG.LOG_URL)||'';
 let KEY='';try{const m=location.hash.match(/^#key=([A-Za-z0-9_-]{10,})$/);if(m){localStorage.setItem('avl.key',m[1]);history.replaceState(null,'',location.pathname)}KEY=localStorage.getItem('avl.key')||''}catch(e){}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let videos=[],seen=ls.get('avl.seen',{}),cards=ls.get('avl.cards',{}),log=ls.get('avl.log',[]);
+let videos=[],posMap=ls.get('avl.pos',{}),seen=ls.get('avl.seen',{}),cards=ls.get('avl.cards',{}),log=ls.get('avl.log',[]);
 let sel=ls.get('avl.sel',null),group=ls.get('avl.group','topic'),show='all',q='',tab='summary';
 $('#group').value=group;
 const device=/iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document?'iPad':/iPhone|Android/.test(navigator.userAgent)?'Phone':'Computer';
@@ -200,7 +200,7 @@ function renderList(){
   const names=Object.keys(groups).sort((a,b)=>group==='length'?(a<b?1:-1):a.localeCompare(b));
   $('#list').innerHTML=names.length?names.map(n=>`<div class="grp"><span>${esc(n)}</span><span>${groups[n].length}</span></div>`+groups[n].map(v=>
     `<button class="item${seen[v.id]?' seen':''}" data-id="${esc(v.id)}" aria-current="${v.id===sel}"><span class="badge${v.length==='Short'?' s':''}">${esc(initials(v.creator||''))}</span>
-    <span><span class="t">${esc(v.title)}</span><span class="m">${esc(v.creator)} · ${esc(v.duration)}${seen[v.id]?' · watched':''}</span></span></button>`).join('')).join(''):'<p class="empty">No videos match.</p>';
+    <span><span class="t">${esc(v.title)}</span><span class="m">${esc(v.creator)} · ${esc(v.duration)}${seen[v.id]?' · watched':posMap[v.id]?' · resume at '+mmss(posMap[v.id].t):''}</span></span></button>`).join('')).join(''):'<p class="empty">No videos match.</p>';
   renderCount();
 }
 function renderCount(){
@@ -219,7 +219,7 @@ function renderVideo(){
   const v=videos.find(x=>x.id===sel);
   if(!v){$('#vmeta').innerHTML='';$('#notes').innerHTML='<p class="empty">Open the Library to pick a video.</p>';return}
   const idx=videos.indexOf(v),on=!!seen[v.id];
-  $('#vmeta').innerHTML=`<h2>${esc(v.title)}</h2><div class="meta">${esc(v.creator)} · ${esc(v.duration)}</div>
+  $('#vmeta').innerHTML=`<h2>${esc(v.title)}</h2><div class="meta">${esc(v.creator)} · ${esc(v.duration)}${posMap[v.id]?' · picks up at '+mmss(posMap[v.id].t):''}</div>
     <div class="tags">${(v.topics||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     <div class="row"><button class="mark${on?' on':''}" id="mark">${on?'Watched ✓':'Mark as watched'}</button>
     <button class="navb" id="prev" ${idx<=0?'disabled':''}>← Previous</button><button class="navb" id="next" ${idx>=videos.length-1?'disabled':''}>Next →</button></div>`;
@@ -240,6 +240,12 @@ function renderNotes(){
 /* ---------- player + tracking ---------- */
 let player=null,ready=false,sess=null,tick=null;
 window.onYouTubeIframeAPIReady=()=>{ready=true;if(sel)load(sel,false)};
+function savePos(id,t,dur){
+  if(!id)return;
+  if(dur&&t>dur-20)delete posMap[id];else if(t>10)posMap[id]={t:Math.floor(t),dur:Math.floor(dur||0)};
+  ls.set('avl.pos',posMap);
+}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function newSess(v){return{v,secs:0,maxPos:0,dur:0,start:new Date().toISOString()}}
 function flush(beacon){
   clearInterval(tick);tick=null;
@@ -255,8 +261,9 @@ function onState(e){
   if(e.data===S.PLAYING){
     if(!sess||sess.v.id!==sel)sess=newSess(videos.find(x=>x.id===sel));
     sess.dur=player.getDuration()||sess.dur;
-    clearInterval(tick);tick=setInterval(()=>{if(!sess)return;sess.secs+=1;sess.maxPos=Math.max(sess.maxPos,player.getCurrentTime()||0)},1000);
+    clearInterval(tick);tick=setInterval(()=>{if(!sess)return;sess.secs+=1;const t=player.getCurrentTime()||0;sess.maxPos=Math.max(sess.maxPos,t);if(sess.secs%3===0)savePos(sess.v.id,t,sess.dur)},1000);
   }else if(e.data===S.PAUSED||e.data===S.ENDED){
+    if(sess)savePos(sess.v.id,e.data===S.ENDED?sess.dur:(player.getCurrentTime()||0),sess.dur);
     if(sess&&e.data===S.ENDED)sess.maxPos=sess.dur;
     flush(false);
   }
@@ -265,14 +272,16 @@ function load(id,autoplay){
   $('#pempty').hidden=true;
   if(!ready)return;
   if(!player){player=new YT.Player('player',{videoId:id,
-    playerVars:{rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,autoplay:autoplay?1:0},events:{onStateChange:onState}});return}
-  autoplay?player.loadVideoById(id):player.cueVideoById(id);
+    playerVars:{rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,autoplay:autoplay?1:0,start:posMap[id]?.t||0},events:{onStateChange:onState}});return}
+  const startSeconds=posMap[id]?.t||0;
+  autoplay?player.loadVideoById({videoId:id,startSeconds}):player.cueVideoById({videoId:id,startSeconds});
 }
 function pick(id,autoplay){
+  try{if(player&&sess)savePos(sess.v.id,player.getCurrentTime()||0,sess.dur)}catch(e){}
   if(sess)flush(false);sess=null;
   sel=id;ls.set('avl.sel',sel);tab='summary';renderVideo();renderList();load(id,autoplay);$('#notes').scrollTop=0;
 }
-addEventListener('pagehide',()=>flush(true));
+addEventListener('pagehide',()=>{try{if(player&&sess)savePos(sess.v.id,player.getCurrentTime()||0,sess.dur)}catch(e){}flush(true)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
 
 /* ---------- study ---------- */
